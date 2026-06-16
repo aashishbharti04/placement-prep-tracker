@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Placement Prep Tracker</title>
+  <meta name="description" content="Track your off-campus job hunt — applications, OAs, interviews and offers. Free, open-source, runs in your browser." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◆</span>
+      <div>
+        <h1>Placement Prep Tracker</h1>
+        <p class="sub">Your off-campus job hunt, in one board.</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <input id="search" class="search" type="search" placeholder="Search company / role…" />
+      <button id="add-btn" class="btn btn-primary">+ Add</button>
+      <button id="export-btn" class="btn btn-ghost" title="Download your data as JSON">Export</button>
+      <button id="reset-btn" class="btn btn-ghost" title="Reset to sample data">Reset</button>
+    </div>
+  </header>
+
+  <!-- stats -->
+  <section class="stats" id="stats"></section>
+
+  <!-- kanban board -->
+  <main class="board" id="board"></main>
+
+  <!-- add/edit modal -->
+  <div class="modal-backdrop" id="modal" hidden>
+    <form class="modal" id="app-form">
+      <h2 id="modal-title">Add application</h2>
+      <div class="grid2">
+        <label>Company<input name="company" required /></label>
+        <label>Role<input name="role" required /></label>
+        <label>Location<input name="location" /></label>
+        <label>Stage
+          <select name="stage">
+            <option>Wishlist</option>
+            <option>Applied</option>
+            <option>OA</option>
+            <option>Interview</option>
+            <option>Offer</option>
+            <option>Rejected</option>
+          </select>
+        </label>
+        <label>Applied date<input name="appliedDate" type="date" /></label>
+        <label>Link<input name="link" type="url" placeholder="https://…" /></label>
+      </div>
+      <label>Next step<input name="nextStep" placeholder="e.g. OA on June 18" /></label>
+      <label>Notes<textarea name="notes" rows="2"></textarea></label>
+      <input type="hidden" name="index" />
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="cancel-btn">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </div>
+
+  <footer class="footer">
+    Built with the
+    <a href="https://github.com/aashishbharti04/placement-prep-tracker" target="_blank" rel="noopener">placement-prep-tracker</a>
+    · Use this template to track your own hunt · ⭐ if it helps
+  </footer>
+
+  <script src="assets/js/seed.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
